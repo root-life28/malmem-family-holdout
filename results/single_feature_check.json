@@ -1,0 +1,75 @@
+{
+  "features": [
+    {
+      "feature": "svcscan.nservices",
+      "threshold": 390.5,
+      "malware_side": "below",
+      "test_accuracy": 0.9969845782717326,
+      "test_detection_rate": 0.9975694444444444,
+      "test_fp_per_1000_benign": 3.591585428424833,
+      "lowest_family_detection": [
+        "Transponder",
+        0.9771309771309772
+      ],
+      "benign_p5_p50_p95": [
+        392.0,
+        395.0,
+        395.0
+      ],
+      "malware_p5_p50_p95": [
+        385.0,
+        389.0,
+        389.0
+      ]
+    },
+    {
+      "feature": "handles.avg_handles_per_proc",
+      "threshold": 241.89482879638672,
+      "malware_side": "below",
+      "test_accuracy": 0.9851813560782287,
+      "test_detection_rate": 0.9734375,
+      "test_fp_per_1000_benign": 3.2495296733367542,
+      "lowest_family_detection": [
+        "TIBS",
+        0.7437722419928826
+      ],
+      "benign_p5_p50_p95": [
+        253.8227844,
+        291.2579654,
+        308.39798395
+      ],
+      "malware_p5_p50_p95": [
+        192.589366525,
+        209.675,
+        221.0512821
+      ]
+    },
+    {
+      "feature": "pslist.avg_threads",
+      "threshold": 10.769554138183594,
+      "malware_side": "below",
+      "test_accuracy": 0.9170328250193849,
+      "test_detection_rate": 0.8836805555555556,
+      "test_fp_per_1000_benign": 50.111168120403626,
+      "lowest_family_detection": [
+        "TIBS",
+        0.5871886120996441
+      ],
+      "benign_p5_p50_p95": [
+        10.774923265,
+        12.83816998,
+        13.782863475
+      ],
+      "malware_p5_p50_p95": [
+        9.279069767,
+        9.973684211,
+        11.43589744
+      ]
+    }
+  ],
+  "constant_features": [
+    "pslist.nprocs64bit",
+    "handles.nport",
+    "svcscan.interactive_process_services"
+  ]
+}

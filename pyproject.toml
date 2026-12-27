@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "famholdout"
+version = "0.1.0"
+description = "Does an explainable ensemble malware detector still work on malware families it has never seen? A pre-specified validation study on CIC-MalMem-2022."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Md Muzahidul Islam" }]
+requires-python = ">=3.10"
+dependencies = ["numpy", "pandas", "scikit-learn>=1.4", "xgboost>=2.0", "scipy"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

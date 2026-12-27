@@ -1,0 +1,2306 @@
+{
+  "dataset": {
+    "name": "CIC-MalMem-2022",
+    "sha256": "cc7a637a174ffe797e0af0375bce3c09561f0dc8b8115c0a6292718034f5012a",
+    "rows_after_dedup": 58027,
+    "benign": 29231,
+    "malware": 28796,
+    "features": 55,
+    "families": {
+      "180solutions": 1999,
+      "Ako": 2000,
+      "CWS": 1999,
+      "Conti": 1987,
+      "Emotet": 1967,
+      "Gator": 1990,
+      "Maze": 1754,
+      "Pysa": 1657,
+      "Reconyc": 1568,
+      "Refroso": 1996,
+      "Scar": 1999,
+      "Shade": 2125,
+      "TIBS": 1406,
+      "Transponder": 2403,
+      "Zeus": 1946
+    },
+    "family_category": {
+      "180solutions": "Spyware",
+      "Ako": "Ransomware",
+      "CWS": "Spyware",
+      "Conti": "Ransomware",
+      "Emotet": "Trojan",
+      "Gator": "Spyware",
+      "Maze": "Ransomware",
+      "Pysa": "Ransomware",
+      "Reconyc": "Trojan",
+      "Refroso": "Trojan",
+      "Scar": "Trojan",
+      "Shade": "Ransomware",
+      "TIBS": "Spyware",
+      "Transponder": "Spyware",
+      "Zeus": "Trojan"
+    }
+  },
+  "protocol": {
+    "threshold": 0.5,
+    "seed": 42,
+    "inner_cv": 5,
+    "benign_test_share": 0.2
+  },
+  "in_distribution": {
+    "name": "in-distribution",
+    "n_train": 46420,
+    "n_test_malware": 5760,
+    "n_test_benign": 5847,
+    "weights": {
+      "LR": 0.05510751076949606,
+      "DT": 0.2358308635830932,
+      "KNN": 0.1628556292222092,
+      "RF": 0.24020431453905508,
+      "XGB": 0.3060016818861465
+    },
+    "models": {
+      "AWV-ECC": {
+        "detection_rate": 1.0,
+        "missed": 0,
+        "fp_per_1000_benign": 0.0,
+        "false_positives": 0,
+        "ece": 0.0002889228832435835,
+        "brier": 2.9144417800327515e-05,
+        "auc": 1.0
+      },
+      "LR": {
+        "detection_rate": 0.9998263888888889,
+        "missed": 1,
+        "fp_per_1000_benign": 1.1971951428082777,
+        "false_positives": 7,
+        "ece": 0.0009903225686668056,
+        "brier": 0.000684264672048243,
+        "auc": 0.9999964369192178
+      },
+      "DT": {
+        "detection_rate": 0.9998263888888889,
+        "missed": 1,
+        "fp_per_1000_benign": 0.0,
+        "false_positives": 0,
+        "ece": 8.615490652192643e-05,
+        "brier": 8.615490652192643e-05,
+        "auc": 0.9999131944444444
+      },
+      "KNN": {
+        "detection_rate": 0.9998263888888889,
+        "missed": 1,
+        "fp_per_1000_benign": 0.3420557550880794,
+        "false_positives": 2,
+        "ece": 0.00013784785043508227,
+        "brier": 0.00011027828034806582,
+        "auc": 0.9999999257691503
+      },
+      "RF": {
+        "detection_rate": 1.0,
+        "missed": 0,
+        "fp_per_1000_benign": 0.0,
+        "false_positives": 0,
+        "ece": 0.00047729818213145474,
+        "brier": 6.704574825536314e-05,
+        "auc": 1.0
+      },
+      "XGB": {
+        "detection_rate": 1.0,
+        "missed": 0,
+        "fp_per_1000_benign": 0.0,
+        "false_positives": 0,
+        "ece": 0.0001016704794423408,
+        "brier": 1.640700038439114e-05,
+        "auc": 1.0
+      }
+    },
+    "per_family": {
+      "180solutions": {
+        "n": 400,
+        "detection_rate": 1.0,
+        "mean_probability": 0.9997483101281284,
+        "explanation_stability": {
+          "spearman": 0.9994865211810012,
+          "top_k_jaccard": 0.6666666666666666,
+          "top_k": 5
+        },
+        "top5_features": [
+          "svcscan.nservices",
+          "handles.avg_handles_per_proc",
+          "pslist.avg_threads",
+          "handles.nevent",
+          "malfind.uniqueInjections"
+        ]
+      },
+      "Ako": {
+        "n": 400,
+        "detection_rate": 1.0,
+        "mean_probability": 0.9999274560486106,
+        "explanation_stability": {
+          "spearman": 0.9975793141390061,
+          "top_k_jaccard": 0.6666666666666666,
+          "top_k": 5
+        },
+        "top5_features": [
+          "svcscan.nservices",
+          "handles.avg_handles_per_proc",
+          "pslist.avg_threads",
+          "handles.nevent",
+          "malfind.commitCharge"
+        ]
+      },
+      "CWS": {
+        "n": 400,
+        "detection_rate": 1.0,
+        "mean_probability": 0.9998267379380866,
+        "explanation_stability": {
+          "spearman": 0.9974326059050065,
+          "top_k_jaccard": 0.6666666666666666,
+          "top_k": 5
+        },
+        "top5_features": [
+          "svcscan.nservices",
+          "handles.avg_handles_per_proc",
+          "pslist.avg_threads",
+          "handles.nevent",
+          "malfind.commitCharge"
+        ]
+      },
+      "Conti": {
+        "n": 398,
+        "detection_rate": 1.0,
+        "mean_probability": 0.9999569219272135,
+        "explanation_stability": {
+          "spearman": 0.9980927929580048,
+          "top_k_jaccard": 0.6666666666666666,
+          "top_k": 5
+        },
+        "top5_features": [
+          "svcscan.nservices",
+          "handles.avg_handles_per_proc",
+          "pslist.avg_threads",
+          "handles.nevent",
+          "malfind.uniqueInjections"
+        ]
+      },
+      "Emotet": {
+        "n": 393,
+        "detection_rate": 1.0,
+        "mean_probability": 0.9998315221734204,
+        "explanation_stability": {
+          "spearman": 0.9989730423620027,
+          "top_k_jaccard": 1.0,
+          "top_k": 5
+        },
+        "top5_features": [
+          "svcscan.nservices",
+          "handles.avg_handles_per_proc",
+          "pslist.avg_threads",
+          "handles.nevent",
+          "ldrmodules.not_in_load"
+        ]
+      },
+      "Gator": {
+        "n": 398,
+        "detection_rate": 1.0,
+        "mean_probability": 0.9999412713734868,
+        "explanation_stability": {
+          "spearman": 0.9977260223730058,
+          "top_k_jaccard": 0.6666666666666666,
+          "top_k": 5
+        },
+        "top5_features": [
+          "svcscan.nservices",
+          "handles.avg_handles_per_proc",
+          "pslist.avg_threads",
+          "handles.nevent",
+          "malfind.uniqueInjections"
+        ]
+      },
+      "Maze": {
+        "n": 351,
+        "detection_rate": 1.0,
+        "mean_probability": 0.999785203338469,
+        "explanation_stability": {
+          "spearman": 0.9994865211810012,
+          "top_k_jaccard": 1.0,
+          "top_k": 5
+        },
+        "top5_features": [
+          "svcscan.nservices",
+          "handles.avg_handles_per_proc",
+          "pslist.avg_threads",
+          "handles.nevent",
+          "ldrmodules.not_in_load"
+        ]
+      },
+      "Pysa": {
+        "n": 331,
+        "detection_rate": 1.0,
+        "mean_probability": 0.9998522495560747,
+        "explanation_stability": {
+          "spearman": 0.9988996882450029,
+          "top_k_jaccard": 1.0,
+          "top_k": 5
+        },
+        "top5_features": [
+          "svcscan.nservices",
+          "handles.avg_handles_per_proc",
+          "pslist.avg_threads",
+          "handles.nevent",
+          "ldrmodules.not_in_load"
+        ]
+      },
+      "Reconyc": {
+        "n": 314,
+        "detection_rate": 1.0,
+        "mean_probability": 0.9989751700353977,
+        "explanation_stability": {
+          "spearman": 0.998826334128003,
+          "top_k_jaccard": 0.6666666666666666,
+          "top_k": 5
+        },
+        "top5_features": [
+          "svcscan.nservices",
+          "handles.avg_handles_per_proc",
+          "pslist.avg_threads",
+          "handles.nevent",
+          "malfind.uniqueInjections"
+        ]
+      },
+      "Refroso": {
+        "n": 399,
+        "detection_rate": 1.0,
+        "mean_probability": 0.9999630248352035,
+        "explanation_stability": {
+          "spearman": 0.9994865211810012,
+          "top_k_jaccard": 1.0,
+          "top_k": 5
+        },
+        "top5_features": [
+          "svcscan.nservices",
+          "handles.avg_handles_per_proc",
+          "pslist.avg_threads",
+          "handles.nevent",
+          "ldrmodules.not_in_load"
+        ]
+      },
+      "Scar": {
+        "n": 400,
+        "detection_rate": 1.0,
+        "mean_probability": 0.9996766296688077,
+        "explanation_stability": {
+          "spearman": 0.9990463964790025,
+          "top_k_jaccard": 0.6666666666666666,
+          "top_k": 5
+        },
+        "top5_features": [
+          "svcscan.nservices",
+          "handles.avg_handles_per_proc",
+          "pslist.avg_threads",
+          "handles.nevent",
+          "malfind.uniqueInjections"
+        ]
+      },
+      "Shade": {
+        "n": 425,
+        "detection_rate": 1.0,
+        "mean_probability": 0.9999303148845899,
+        "explanation_stability": {
+          "spearman": 0.9988996882450029,
+          "top_k_jaccard": 0.6666666666666666,
+          "top_k": 5
+        },
+        "top5_features": [
+          "svcscan.nservices",
+          "handles.avg_handles_per_proc",
+          "pslist.avg_threads",
+          "handles.nevent",
+          "malfind.uniqueInjections"
+        ]
+      },
+      "TIBS": {
+        "n": 281,
+        "detection_rate": 1.0,
+        "mean_probability": 0.9998452064429555,
+        "explanation_stability": {
+          "spearman": 0.9966257106180085,
+          "top_k_jaccard": 0.6666666666666666,
+          "top_k": 5
+        },
+        "top5_features": [
+          "svcscan.nservices",
+          "handles.avg_handles_per_proc",
+          "pslist.avg_threads",
+          "handles.nevent",
+          "malfind.uniqueInjections"
+        ]
+      },
+      "Transponder": {
+        "n": 481,
+        "detection_rate": 1.0,
+        "mean_probability": 0.9982299090314778,
+        "explanation_stability": {
+          "spearman": 0.9983128553090043,
+          "top_k_jaccard": 1.0,
+          "top_k": 5
+        },
+        "top5_features": [
+          "svcscan.nservices",
+          "handles.avg_handles_per_proc",
+          "pslist.avg_threads",
+          "handles.nevent",
+          "ldrmodules.not_in_load"
+        ]
+      },
+      "Zeus": {
+        "n": 389,
+        "detection_rate": 1.0,
+        "mean_probability": 0.9999273469904916,
+        "explanation_stability": {
+          "spearman": 0.9991931047130022,
+          "top_k_jaccard": 1.0,
+          "top_k": 5
+        },
+        "top5_features": [
+          "svcscan.nservices",
+          "handles.avg_handles_per_proc",
+          "pslist.avg_threads",
+          "handles.nevent",
+          "ldrmodules.not_in_load"
+        ]
+      }
+    },
+    "reference_top5_features": [
+      "svcscan.nservices",
+      "handles.avg_handles_per_proc",
+      "pslist.avg_threads",
+      "handles.nevent",
+      "ldrmodules.not_in_load"
+    ]
+  },
+  "family_holdout": [
+    {
+      "name": "180solutions",
+      "n_train": 50181,
+      "n_test_malware": 1999,
+      "n_test_benign": 5847,
+      "weights": {
+        "LR": 0.041733553933929045,
+        "DT": 0.15723625433461516,
+        "KNN": 0.12228332514410488,
+        "RF": 0.33728748313879847,
+        "XGB": 0.3414593834485524
+      },
+      "models": {
+        "AWV-ECC": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.00036007293357450385,
+          "brier": 2.0017529630590058e-05,
+          "auc": 1.0
+        },
+        "LR": {
+          "detection_rate": 0.9994997498749375,
+          "missed": 1,
+          "fp_per_1000_benign": 1.1971951428082777,
+          "false_positives": 7,
+          "ece": 0.0012335935105748088,
+          "brier": 0.0008629470338853356,
+          "auc": 0.9999970910716176
+        },
+        "DT": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.0,
+          "brier": 0.0,
+          "auc": 1.0
+        },
+        "KNN": {
+          "detection_rate": 0.9994997498749375,
+          "missed": 1,
+          "fp_per_1000_benign": 0.1710278775440397,
+          "false_positives": 1,
+          "ece": 0.0002549069589599796,
+          "brier": 0.00018353301045118532,
+          "auc": 0.9997497893807517
+        },
+        "RF": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.0006646698954881381,
+          "brier": 5.666263063981647e-05,
+          "auc": 1.0
+        },
+        "XGB": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 9.861307217143112e-05,
+          "brier": 1.5129603552781523e-05,
+          "auc": 1.0
+        }
+      },
+      "per_family": {
+        "180solutions": {
+          "n": 1999,
+          "detection_rate": 1.0,
+          "mean_probability": 0.9992836169029414,
+          "explanation_stability": {
+            "spearman": 0.9994167820952103,
+            "top_k_jaccard": 1.0,
+            "top_k": 5
+          },
+          "top5_features": [
+            "svcscan.nservices",
+            "handles.avg_handles_per_proc",
+            "pslist.avg_threads",
+            "handles.nevent",
+            "malfind.uniqueInjections"
+          ]
+        }
+      },
+      "reference_top5_features": [
+        "svcscan.nservices",
+        "handles.avg_handles_per_proc",
+        "pslist.avg_threads",
+        "handles.nevent",
+        "malfind.uniqueInjections"
+      ]
+    },
+    {
+      "name": "Ako",
+      "n_train": 50180,
+      "n_test_malware": 2000,
+      "n_test_benign": 5847,
+      "weights": {
+        "LR": 0.04598315415685809,
+        "DT": 0.19391219914710106,
+        "KNN": 0.1270586080586333,
+        "RF": 0.26053114616052775,
+        "XGB": 0.37251489247687974
+      },
+      "models": {
+        "AWV-ECC": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.0003003649510164767,
+          "brier": 3.218771174824801e-05,
+          "auc": 1.0
+        },
+        "LR": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 1.1971951428082777,
+          "false_positives": 7,
+          "ece": 0.0012703654672771114,
+          "brier": 0.000710336783405388,
+          "auc": 1.0
+        },
+        "DT": {
+          "detection_rate": 0.998,
+          "missed": 4,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.0005097489486427934,
+          "brier": 0.0005097489486427934,
+          "auc": 0.999
+        },
+        "KNN": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.1710278775440397,
+          "false_positives": 1,
+          "ece": 0.00020389957945711736,
+          "brier": 9.175481075570281e-05,
+          "auc": 1.0
+        },
+        "RF": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.00033006244424617294,
+          "brier": 2.886453421689818e-05,
+          "auc": 1.0
+        },
+        "XGB": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 6.37147140238188e-05,
+          "brier": 6.1493969646617e-06,
+          "auc": 1.0
+        }
+      },
+      "per_family": {
+        "Ako": {
+          "n": 2000,
+          "detection_rate": 1.0,
+          "mean_probability": 0.9994927707192656,
+          "explanation_stability": {
+            "spearman": 0.9962713847053664,
+            "top_k_jaccard": 0.6666666666666666,
+            "top_k": 5
+          },
+          "top5_features": [
+            "svcscan.nservices",
+            "handles.avg_handles_per_proc",
+            "pslist.avg_threads",
+            "handles.nevent",
+            "malfind.commitCharge"
+          ]
+        }
+      },
+      "reference_top5_features": [
+        "svcscan.nservices",
+        "handles.avg_handles_per_proc",
+        "pslist.avg_threads",
+        "handles.nevent",
+        "malfind.uniqueInjections"
+      ]
+    },
+    {
+      "name": "CWS",
+      "n_train": 50181,
+      "n_test_malware": 1999,
+      "n_test_benign": 5847,
+      "weights": {
+        "LR": 0.04460230792201519,
+        "DT": 0.16680786859020147,
+        "KNN": 0.1196698182597018,
+        "RF": 0.26967219682289234,
+        "XGB": 0.39924780840518936
+      },
+      "models": {
+        "AWV-ECC": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.0003924762538327685,
+          "brier": 2.731477175168625e-05,
+          "auc": 1.0
+        },
+        "LR": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 1.1971951428082777,
+          "false_positives": 7,
+          "ece": 0.0012247655041985083,
+          "brier": 0.0006775057011180947,
+          "auc": 0.9999996577731315
+        },
+        "DT": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.0,
+          "brier": 0.0,
+          "auc": 1.0
+        },
+        "KNN": {
+          "detection_rate": 0.9984992496248124,
+          "missed": 3,
+          "fp_per_1000_benign": 0.1710278775440397,
+          "false_positives": 1,
+          "ece": 0.00040785113433596746,
+          "brier": 0.00042824369105276576,
+          "auc": 0.999749147705373
+        },
+        "RF": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.0007131022176905463,
+          "brier": 7.316148355850116e-05,
+          "auc": 1.0
+        },
+        "XGB": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.00012265437989521206,
+          "brier": 1.825765215287145e-05,
+          "auc": 1.0
+        }
+      },
+      "per_family": {
+        "CWS": {
+          "n": 1999,
+          "detection_rate": 1.0,
+          "mean_probability": 0.9991568560118264,
+          "explanation_stability": {
+            "spearman": 0.9971568127141502,
+            "top_k_jaccard": 0.6666666666666666,
+            "top_k": 5
+          },
+          "top5_features": [
+            "svcscan.nservices",
+            "handles.avg_handles_per_proc",
+            "pslist.avg_threads",
+            "handles.nevent",
+            "malfind.commitCharge"
+          ]
+        }
+      },
+      "reference_top5_features": [
+        "svcscan.nservices",
+        "handles.avg_handles_per_proc",
+        "pslist.avg_threads",
+        "handles.nevent",
+        "handles.nsemaphore"
+      ]
+    },
+    {
+      "name": "Conti",
+      "n_train": 50193,
+      "n_test_malware": 1987,
+      "n_test_benign": 5847,
+      "weights": {
+        "LR": 0.04175087283343048,
+        "DT": 0.16833200850145424,
+        "KNN": 0.12461387272212159,
+        "RF": 0.29734097219278605,
+        "XGB": 0.36796227375020757
+      },
+      "models": {
+        "AWV-ECC": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.0003751401851949671,
+          "brier": 5.1737664951032024e-05,
+          "auc": 1.0
+        },
+        "LR": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 1.1971951428082777,
+          "false_positives": 7,
+          "ece": 0.0012611102753175305,
+          "brier": 0.0007094462616583186,
+          "auc": 0.999999827853168
+        },
+        "DT": {
+          "detection_rate": 0.9974836436839456,
+          "missed": 5,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.0006382435537401073,
+          "brier": 0.0006382435537401072,
+          "auc": 0.9987418218419728
+        },
+        "KNN": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.1710278775440397,
+          "false_positives": 1,
+          "ece": 0.00017870819504723005,
+          "brier": 8.680112330865459e-05,
+          "auc": 1.0
+        },
+        "RF": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.0004640030635690352,
+          "brier": 5.637286188409498e-05,
+          "auc": 1.0
+        },
+        "XGB": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.1710278775440397,
+          "false_positives": 1,
+          "ece": 0.00012542259155791705,
+          "brier": 6.58800553759105e-05,
+          "auc": 1.0
+        }
+      },
+      "per_family": {
+        "Conti": {
+          "n": 1987,
+          "detection_rate": 1.0,
+          "mean_probability": 0.9993063129260316,
+          "explanation_stability": {
+            "spearman": 0.9988335641904206,
+            "top_k_jaccard": 1.0,
+            "top_k": 5
+          },
+          "top5_features": [
+            "svcscan.nservices",
+            "handles.avg_handles_per_proc",
+            "pslist.avg_threads",
+            "handles.nevent",
+            "malfind.uniqueInjections"
+          ]
+        }
+      },
+      "reference_top5_features": [
+        "svcscan.nservices",
+        "handles.avg_handles_per_proc",
+        "pslist.avg_threads",
+        "handles.nevent",
+        "malfind.uniqueInjections"
+      ]
+    },
+    {
+      "name": "Emotet",
+      "n_train": 50213,
+      "n_test_malware": 1967,
+      "n_test_benign": 5847,
+      "weights": {
+        "LR": 0.045087729431220844,
+        "DT": 0.17217955223133938,
+        "KNN": 0.10749274567650095,
+        "RF": 0.36386799249797946,
+        "XGB": 0.3113719801629593
+      },
+      "models": {
+        "AWV-ECC": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.0003162940689764117,
+          "brier": 3.07209711154349e-05,
+          "auc": 1.0
+        },
+        "LR": {
+          "detection_rate": 0.99644128113879,
+          "missed": 7,
+          "fp_per_1000_benign": 1.1971951428082777,
+          "false_positives": 7,
+          "ece": 0.0012884914137975179,
+          "brier": 0.0016646183467693794,
+          "auc": 0.9999603514427249
+        },
+        "DT": {
+          "detection_rate": 0.9994916115912558,
+          "missed": 1,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.0001279754287176862,
+          "brier": 0.0001279754287176862,
+          "auc": 0.9997458057956279
+        },
+        "KNN": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.1710278775440397,
+          "false_positives": 1,
+          "ece": 0.00017916560020476069,
+          "brier": 8.702329152802662e-05,
+          "auc": 1.0
+        },
+        "RF": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.00035385206040440347,
+          "brier": 3.8037496800614294e-05,
+          "auc": 1.0
+        },
+        "XGB": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.1710278775440397,
+          "false_positives": 1,
+          "ece": 0.00011389752146808168,
+          "brier": 4.572341115841425e-05,
+          "auc": 1.0
+        }
+      },
+      "per_family": {
+        "Emotet": {
+          "n": 1967,
+          "detection_rate": 1.0,
+          "mean_probability": 0.9995525132050926,
+          "explanation_stability": {
+            "spearman": 0.9988302383389386,
+            "top_k_jaccard": 1.0,
+            "top_k": 5
+          },
+          "top5_features": [
+            "svcscan.nservices",
+            "handles.avg_handles_per_proc",
+            "pslist.avg_threads",
+            "handles.nevent",
+            "handles.nsemaphore"
+          ]
+        }
+      },
+      "reference_top5_features": [
+        "svcscan.nservices",
+        "handles.avg_handles_per_proc",
+        "pslist.avg_threads",
+        "handles.nevent",
+        "handles.nsemaphore"
+      ]
+    },
+    {
+      "name": "Gator",
+      "n_train": 50190,
+      "n_test_malware": 1990,
+      "n_test_benign": 5847,
+      "weights": {
+        "LR": 0.04289430872193378,
+        "DT": 0.1716109067480331,
+        "KNN": 0.11910832111607253,
+        "RF": 0.2979955978611567,
+        "XGB": 0.3683908655528038
+      },
+      "models": {
+        "AWV-ECC": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.0002251432059136547,
+          "brier": 2.0329758577998273e-05,
+          "auc": 1.0
+        },
+        "LR": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 1.1971951428082777,
+          "false_positives": 7,
+          "ece": 0.0013771341528053926,
+          "brier": 0.0007909829302614347,
+          "auc": 0.9999999140563429
+        },
+        "DT": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.0,
+          "brier": 0.0,
+          "auc": 1.0
+        },
+        "KNN": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.1710278775440397,
+          "false_positives": 1,
+          "ece": 0.00017863978563225724,
+          "brier": 8.676789587852495e-05,
+          "auc": 1.0
+        },
+        "RF": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.00030815363021565487,
+          "brier": 3.412976904427715e-05,
+          "auc": 1.0
+        },
+        "XGB": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.1710278775440397,
+          "false_positives": 1,
+          "ece": 0.00011998181942263233,
+          "brier": 5.426865317659058e-05,
+          "auc": 1.0
+        }
+      },
+      "per_family": {
+        "Gator": {
+          "n": 1990,
+          "detection_rate": 1.0,
+          "mean_probability": 0.9999029844044938,
+          "explanation_stability": {
+            "spearman": 0.9951272727272727,
+            "top_k_jaccard": 1.0,
+            "top_k": 5
+          },
+          "top5_features": [
+            "svcscan.nservices",
+            "handles.avg_handles_per_proc",
+            "pslist.avg_threads",
+            "handles.nevent",
+            "malfind.uniqueInjections"
+          ]
+        }
+      },
+      "reference_top5_features": [
+        "svcscan.nservices",
+        "handles.avg_handles_per_proc",
+        "pslist.avg_threads",
+        "handles.nevent",
+        "malfind.uniqueInjections"
+      ]
+    },
+    {
+      "name": "Maze",
+      "n_train": 50426,
+      "n_test_malware": 1754,
+      "n_test_benign": 5847,
+      "weights": {
+        "LR": 0.032214401913878386,
+        "DT": 0.14433959864156976,
+        "KNN": 0.11291018786204149,
+        "RF": 0.23157470466796024,
+        "XGB": 0.47896110691454996
+      },
+      "models": {
+        "AWV-ECC": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.0001810871072958278,
+          "brier": 1.0266667355121557e-05,
+          "auc": 1.0
+        },
+        "LR": {
+          "detection_rate": 0.999429874572406,
+          "missed": 1,
+          "fp_per_1000_benign": 1.1971951428082777,
+          "false_positives": 7,
+          "ece": 0.001424008486283286,
+          "brier": 0.0008791753230518137,
+          "auc": 0.9999968797650619
+        },
+        "DT": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.0,
+          "brier": 0.0,
+          "auc": 1.0
+        },
+        "KNN": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.1710278775440397,
+          "false_positives": 1,
+          "ece": 0.0001841862912774635,
+          "brier": 8.946191290619656e-05,
+          "auc": 1.0
+        },
+        "RF": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.00032364162610180446,
+          "brier": 3.531772135245363e-05,
+          "auc": 1.0
+        },
+        "XGB": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 6.289177380147678e-05,
+          "brier": 7.2340024117524194e-06,
+          "auc": 1.0
+        }
+      },
+      "per_family": {
+        "Maze": {
+          "n": 1754,
+          "detection_rate": 1.0,
+          "mean_probability": 0.9998802377326116,
+          "explanation_stability": {
+            "spearman": 0.9989033484427549,
+            "top_k_jaccard": 1.0,
+            "top_k": 5
+          },
+          "top5_features": [
+            "svcscan.nservices",
+            "handles.avg_handles_per_proc",
+            "pslist.avg_threads",
+            "handles.nevent",
+            "malfind.uniqueInjections"
+          ]
+        }
+      },
+      "reference_top5_features": [
+        "svcscan.nservices",
+        "handles.avg_handles_per_proc",
+        "pslist.avg_threads",
+        "handles.nevent",
+        "malfind.uniqueInjections"
+      ]
+    },
+    {
+      "name": "Pysa",
+      "n_train": 50523,
+      "n_test_malware": 1657,
+      "n_test_benign": 5847,
+      "weights": {
+        "LR": 0.03931118751827083,
+        "DT": 0.1950934953757686,
+        "KNN": 0.11293365648455074,
+        "RF": 0.41016301383887155,
+        "XGB": 0.24249864678253838
+      },
+      "models": {
+        "AWV-ECC": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.00026330689409041655,
+          "brier": 1.7993752487812958e-05,
+          "auc": 1.0
+        },
+        "LR": {
+          "detection_rate": 0.9993964996982498,
+          "missed": 1,
+          "fp_per_1000_benign": 1.1971951428082777,
+          "false_positives": 7,
+          "ece": 0.001333047866285173,
+          "brier": 0.0008715897342624876,
+          "auc": 0.9999987614154916
+        },
+        "DT": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.0,
+          "brier": 0.0,
+          "auc": 1.0
+        },
+        "KNN": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.00010660980810234542,
+          "brier": 4.264392324093817e-05,
+          "auc": 1.0
+        },
+        "RF": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.00040578358208955044,
+          "brier": 4.0921508528784664e-05,
+          "auc": 1.0
+        },
+        "XGB": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 8.522599242747617e-05,
+          "brier": 1.5003306004484525e-05,
+          "auc": 1.0
+        }
+      },
+      "per_family": {
+        "Pysa": {
+          "n": 1657,
+          "detection_rate": 1.0,
+          "mean_probability": 0.9996797011684205,
+          "explanation_stability": {
+            "spearman": 0.9982545454545454,
+            "top_k_jaccard": 1.0,
+            "top_k": 5
+          },
+          "top5_features": [
+            "svcscan.nservices",
+            "handles.avg_handles_per_proc",
+            "pslist.avg_threads",
+            "handles.nevent",
+            "handles.nsemaphore"
+          ]
+        }
+      },
+      "reference_top5_features": [
+        "svcscan.nservices",
+        "handles.avg_handles_per_proc",
+        "pslist.avg_threads",
+        "handles.nevent",
+        "handles.nsemaphore"
+      ]
+    },
+    {
+      "name": "Reconyc",
+      "n_train": 50612,
+      "n_test_malware": 1568,
+      "n_test_benign": 5847,
+      "weights": {
+        "LR": 0.04484889462296497,
+        "DT": 0.14827417726233091,
+        "KNN": 0.16490023893732633,
+        "RF": 0.31629874387907003,
+        "XGB": 0.3256779452983078
+      },
+      "models": {
+        "AWV-ECC": {
+          "detection_rate": 0.9923469387755102,
+          "missed": 12,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.0017670899264408003,
+          "brier": 0.0008256905483949564,
+          "auc": 1.0
+        },
+        "LR": {
+          "detection_rate": 0.9936224489795918,
+          "missed": 10,
+          "fp_per_1000_benign": 1.1971951428082777,
+          "false_positives": 7,
+          "ece": 0.0015317361022563318,
+          "brier": 0.0018460940256073716,
+          "auc": 0.9993005090697131
+        },
+        "DT": {
+          "detection_rate": 0.9891581632653061,
+          "missed": 17,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.0022926500337154417,
+          "brier": 0.0022926500337154417,
+          "auc": 0.9945790816326531
+        },
+        "KNN": {
+          "detection_rate": 0.9923469387755102,
+          "missed": 12,
+          "fp_per_1000_benign": 0.1710278775440397,
+          "false_positives": 1,
+          "ece": 0.0013486176668914363,
+          "brier": 0.0013486176668914363,
+          "auc": 0.9977654575170243
+        },
+        "RF": {
+          "detection_rate": 0.9980867346938775,
+          "missed": 3,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.0015367498314227727,
+          "brier": 0.000491311530681052,
+          "auc": 1.0
+        },
+        "XGB": {
+          "detection_rate": 0.9910714285714286,
+          "missed": 14,
+          "fp_per_1000_benign": 0.1710278775440397,
+          "false_positives": 1,
+          "ece": 0.001591789376999395,
+          "brier": 0.0011458048673817518,
+          "auc": 0.9999982548175761
+        }
+      },
+      "per_family": {
+        "Reconyc": {
+          "n": 1568,
+          "detection_rate": 0.9923469387755102,
+          "mean_probability": 0.9926050106564912,
+          "explanation_stability": {
+            "spearman": 0.9974411463664278,
+            "top_k_jaccard": 1.0,
+            "top_k": 5
+          },
+          "top5_features": [
+            "svcscan.nservices",
+            "handles.avg_handles_per_proc",
+            "pslist.avg_threads",
+            "handles.nevent",
+            "svcscan.shared_process_services"
+          ]
+        }
+      },
+      "reference_top5_features": [
+        "svcscan.nservices",
+        "handles.avg_handles_per_proc",
+        "pslist.avg_threads",
+        "handles.nevent",
+        "svcscan.shared_process_services"
+      ]
+    },
+    {
+      "name": "Refroso",
+      "n_train": 50184,
+      "n_test_malware": 1996,
+      "n_test_benign": 5847,
+      "weights": {
+        "LR": 0.045255842601457076,
+        "DT": 0.16617993952569945,
+        "KNN": 0.12105461736234326,
+        "RF": 0.3021981628029266,
+        "XGB": 0.3653114377075737
+      },
+      "models": {
+        "AWV-ECC": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.00027084803676426467,
+          "brier": 2.789381453180577e-05,
+          "auc": 1.0
+        },
+        "LR": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 1.1971951428082777,
+          "false_positives": 7,
+          "ece": 0.0014680437154314188,
+          "brier": 0.0008593503589682487,
+          "auc": 0.9999970010141713
+        },
+        "DT": {
+          "detection_rate": 0.998997995991984,
+          "missed": 2,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.0002550044625780951,
+          "brier": 0.0002550044625780951,
+          "auc": 0.9994989979959921
+        },
+        "KNN": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.1710278775440397,
+          "false_positives": 1,
+          "ece": 0.00020400357006247608,
+          "brier": 9.180160652811424e-05,
+          "auc": 1.0
+        },
+        "RF": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.00027157975264566854,
+          "brier": 3.093204131072294e-05,
+          "auc": 1.0
+        },
+        "XGB": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.1710278775440397,
+          "false_positives": 1,
+          "ece": 0.00011227619679397312,
+          "brier": 5.021051029651212e-05,
+          "auc": 1.0
+        }
+      },
+      "per_family": {
+        "Refroso": {
+          "n": 1996,
+          "detection_rate": 1.0,
+          "mean_probability": 0.9997732189142713,
+          "explanation_stability": {
+            "spearman": 0.9961361813807683,
+            "top_k_jaccard": 0.6666666666666666,
+            "top_k": 5
+          },
+          "top5_features": [
+            "svcscan.nservices",
+            "handles.avg_handles_per_proc",
+            "pslist.avg_threads",
+            "handles.nevent",
+            "handles.nthread"
+          ]
+        }
+      },
+      "reference_top5_features": [
+        "svcscan.nservices",
+        "handles.avg_handles_per_proc",
+        "pslist.avg_threads",
+        "handles.nevent",
+        "malfind.uniqueInjections"
+      ]
+    },
+    {
+      "name": "Scar",
+      "n_train": 50181,
+      "n_test_malware": 1999,
+      "n_test_benign": 5847,
+      "weights": {
+        "LR": 0.03339936279636232,
+        "DT": 0.16250689116515868,
+        "KNN": 0.09395816417064254,
+        "RF": 0.35335221278119827,
+        "XGB": 0.3567833690866383
+      },
+      "models": {
+        "AWV-ECC": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.00030189692713690085,
+          "brier": 1.912519882837026e-05,
+          "auc": 1.0
+        },
+        "LR": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 1.1971951428082777,
+          "false_positives": 7,
+          "ece": 0.001295141629454351,
+          "brier": 0.0008023359290635973,
+          "auc": 0.9999991444328287
+        },
+        "DT": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.0,
+          "brier": 0.0,
+          "auc": 1.0
+        },
+        "KNN": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.1710278775440397,
+          "false_positives": 1,
+          "ece": 0.0001274534794799898,
+          "brier": 9.686464440479225e-05,
+          "auc": 0.9999999572216414
+        },
+        "RF": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.0005461381595717625,
+          "brier": 6.132105531481011e-05,
+          "auc": 1.0
+        },
+        "XGB": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 9.389767315919265e-05,
+          "brier": 2.41469114511649e-05,
+          "auc": 1.0
+        }
+      },
+      "per_family": {
+        "Scar": {
+          "n": 1999,
+          "detection_rate": 1.0,
+          "mean_probability": 0.9995197640511807,
+          "explanation_stability": {
+            "spearman": 0.9965160587915077,
+            "top_k_jaccard": 1.0,
+            "top_k": 5
+          },
+          "top5_features": [
+            "svcscan.nservices",
+            "handles.avg_handles_per_proc",
+            "pslist.avg_threads",
+            "handles.nevent",
+            "malfind.uniqueInjections"
+          ]
+        }
+      },
+      "reference_top5_features": [
+        "svcscan.nservices",
+        "handles.avg_handles_per_proc",
+        "pslist.avg_threads",
+        "handles.nevent",
+        "malfind.uniqueInjections"
+      ]
+    },
+    {
+      "name": "Shade",
+      "n_train": 50055,
+      "n_test_malware": 2125,
+      "n_test_benign": 5847,
+      "weights": {
+        "LR": 0.0383478993134713,
+        "DT": 0.17154001195792534,
+        "KNN": 0.12815450487719532,
+        "RF": 0.2621610672725407,
+        "XGB": 0.3997965165788674
+      },
+      "models": {
+        "AWV-ECC": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.00023821579062450142,
+          "brier": 1.6920106832643508e-05,
+          "auc": 1.0
+        },
+        "LR": {
+          "detection_rate": 0.9967058823529412,
+          "missed": 7,
+          "fp_per_1000_benign": 1.1971951428082777,
+          "false_positives": 7,
+          "ece": 0.001200909986464293,
+          "brier": 0.0015429064692415347,
+          "auc": 0.9998218090725259
+        },
+        "DT": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.0,
+          "brier": 0.0,
+          "auc": 1.0
+        },
+        "KNN": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.1710278775440397,
+          "false_positives": 1,
+          "ece": 0.00017561465127947817,
+          "brier": 8.529854490717512e-05,
+          "auc": 1.0
+        },
+        "RF": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.00035060210737583255,
+          "brier": 3.6311465127947814e-05,
+          "auc": 1.0
+        },
+        "XGB": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 9.322765275788242e-05,
+          "brier": 2.9344695308068492e-05,
+          "auc": 1.0
+        }
+      },
+      "per_family": {
+        "Shade": {
+          "n": 2125,
+          "detection_rate": 1.0,
+          "mean_probability": 0.9997725520921708,
+          "explanation_stability": {
+            "spearman": 0.9974545454545455,
+            "top_k_jaccard": 1.0,
+            "top_k": 5
+          },
+          "top5_features": [
+            "svcscan.nservices",
+            "handles.avg_handles_per_proc",
+            "pslist.avg_threads",
+            "handles.nevent",
+            "handles.nsemaphore"
+          ]
+        }
+      },
+      "reference_top5_features": [
+        "svcscan.nservices",
+        "handles.avg_handles_per_proc",
+        "pslist.avg_threads",
+        "handles.nevent",
+        "handles.nsemaphore"
+      ]
+    },
+    {
+      "name": "TIBS",
+      "n_train": 50774,
+      "n_test_malware": 1406,
+      "n_test_benign": 5847,
+      "weights": {
+        "LR": 0.03775048692754969,
+        "DT": 0.18154519720880344,
+        "KNN": 0.11857800465574626,
+        "RF": 0.26777997080634774,
+        "XGB": 0.39434634040155286
+      },
+      "models": {
+        "AWV-ECC": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.0004383643700674261,
+          "brier": 2.0225499532171284e-05,
+          "auc": 1.0
+        },
+        "LR": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 1.1971951428082777,
+          "false_positives": 7,
+          "ece": 0.0012677158377600892,
+          "brier": 0.0008235773117477002,
+          "auc": 0.9999972022466689
+        },
+        "DT": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.0,
+          "brier": 0.0,
+          "auc": 1.0
+        },
+        "KNN": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.3420557550880794,
+          "false_positives": 2,
+          "ece": 0.00022059837308699846,
+          "brier": 0.00012132910519784916,
+          "auc": 1.0
+        },
+        "RF": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.0009334068661243694,
+          "brier": 6.304287880876878e-05,
+          "auc": 1.0
+        },
+        "XGB": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.1710278775440397,
+          "false_positives": 1,
+          "ece": 0.00025251909756482757,
+          "brier": 3.881612168729536e-05,
+          "auc": 1.0
+        }
+      },
+      "per_family": {
+        "TIBS": {
+          "n": 1406,
+          "detection_rate": 1.0,
+          "mean_probability": 0.9987152760257553,
+          "explanation_stability": {
+            "spearman": 0.9922723627615367,
+            "top_k_jaccard": 1.0,
+            "top_k": 5
+          },
+          "top5_features": [
+            "svcscan.nservices",
+            "handles.avg_handles_per_proc",
+            "pslist.avg_threads",
+            "handles.nevent",
+            "malfind.uniqueInjections"
+          ]
+        }
+      },
+      "reference_top5_features": [
+        "svcscan.nservices",
+        "handles.avg_handles_per_proc",
+        "handles.nevent",
+        "pslist.avg_threads",
+        "malfind.uniqueInjections"
+      ]
+    },
+    {
+      "name": "Transponder",
+      "n_train": 49777,
+      "n_test_malware": 2403,
+      "n_test_benign": 5847,
+      "weights": {
+        "LR": 0.054151127863425894,
+        "DT": 0.12505699049093597,
+        "KNN": 0.10615142088127287,
+        "RF": 0.4497240666721103,
+        "XGB": 0.26491639409225504
+      },
+      "models": {
+        "AWV-ECC": {
+          "detection_rate": 0.9754473574698294,
+          "missed": 59,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.006517071047784617,
+          "brier": 0.006072240140263905,
+          "auc": 0.9999164433090983
+        },
+        "LR": {
+          "detection_rate": 0.978776529338327,
+          "missed": 51,
+          "fp_per_1000_benign": 1.026167265264238,
+          "false_positives": 6,
+          "ece": 0.005932684917244937,
+          "brier": 0.006098669826630454,
+          "auc": 0.9995001544802364
+        },
+        "DT": {
+          "detection_rate": 0.9791926758218893,
+          "missed": 50,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.00606060606060606,
+          "brier": 0.006060606060606061,
+          "auc": 0.9895963379109447
+        },
+        "KNN": {
+          "detection_rate": 0.9791926758218893,
+          "missed": 50,
+          "fp_per_1000_benign": 0.3420557550880794,
+          "false_positives": 2,
+          "ece": 0.006254545454545455,
+          "brier": 0.006167272727272728,
+          "auc": 0.9895909999622073
+        },
+        "RF": {
+          "detection_rate": 0.9750312109862672,
+          "missed": 60,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.006586060606060639,
+          "brier": 0.006145057575757576,
+          "auc": 0.997048007589282
+        },
+        "XGB": {
+          "detection_rate": 0.9750312109862672,
+          "missed": 60,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.00712334864566344,
+          "brier": 0.007028525198369895,
+          "auc": 0.9978629700161726
+        }
+      },
+      "per_family": {
+        "Transponder": {
+          "n": 2403,
+          "detection_rate": 0.9754473574698294,
+          "mean_probability": 0.9771075549205872,
+          "explanation_stability": {
+            "spearman": 0.997090909090909,
+            "top_k_jaccard": 1.0,
+            "top_k": 5
+          },
+          "top5_features": [
+            "svcscan.nservices",
+            "handles.avg_handles_per_proc",
+            "pslist.avg_threads",
+            "svcscan.shared_process_services",
+            "handles.nevent"
+          ]
+        }
+      },
+      "reference_top5_features": [
+        "svcscan.nservices",
+        "handles.avg_handles_per_proc",
+        "pslist.avg_threads",
+        "svcscan.shared_process_services",
+        "handles.nevent"
+      ]
+    },
+    {
+      "name": "Zeus",
+      "n_train": 50234,
+      "n_test_malware": 1946,
+      "n_test_benign": 5847,
+      "weights": {
+        "LR": 0.039857269084471965,
+        "DT": 0.1429637932231263,
+        "KNN": 0.12113131166674276,
+        "RF": 0.3453687824714374,
+        "XGB": 0.3506788435542216
+      },
+      "models": {
+        "AWV-ECC": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.0002240270605729922,
+          "brier": 1.9543351071187196e-05,
+          "auc": 1.0
+        },
+        "LR": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 1.1971951428082777,
+          "false_positives": 7,
+          "ece": 0.001421016951731331,
+          "brier": 0.0008382406881086946,
+          "auc": 0.9999992969049227
+        },
+        "DT": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.0,
+          "brier": 0.0,
+          "auc": 1.0
+        },
+        "KNN": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.1710278775440397,
+          "false_positives": 1,
+          "ece": 0.0001796484024124214,
+          "brier": 8.725779545746183e-05,
+          "auc": 1.0
+        },
+        "RF": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.00028102142948798896,
+          "brier": 2.9795970742974474e-05,
+          "auc": 1.0
+        },
+        "XGB": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.1710278775440397,
+          "false_positives": 1,
+          "ece": 0.0001121081669015976,
+          "brier": 4.637935711346562e-05,
+          "auc": 1.0
+        }
+      },
+      "per_family": {
+        "Zeus": {
+          "n": 1946,
+          "detection_rate": 1.0,
+          "mean_probability": 0.9999270485861276,
+          "explanation_stability": {
+            "spearman": 0.9977400306189399,
+            "top_k_jaccard": 1.0,
+            "top_k": 5
+          },
+          "top5_features": [
+            "svcscan.nservices",
+            "handles.avg_handles_per_proc",
+            "pslist.avg_threads",
+            "handles.nevent",
+            "handles.nsemaphore"
+          ]
+        }
+      },
+      "reference_top5_features": [
+        "svcscan.nservices",
+        "handles.avg_handles_per_proc",
+        "pslist.avg_threads",
+        "handles.nevent",
+        "handles.nsemaphore"
+      ]
+    }
+  ],
+  "category_holdout": [
+    {
+      "name": "Ransomware",
+      "n_train": 42657,
+      "n_test_malware": 9523,
+      "n_test_benign": 5847,
+      "weights": {
+        "LR": 0.04986451911082232,
+        "DT": 0.1285129621545545,
+        "KNN": 0.16580370502522507,
+        "RF": 0.3201645276971204,
+        "XGB": 0.3356542860122778
+      },
+      "models": {
+        "AWV-ECC": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.0003050993595959345,
+          "brier": 2.213098691631478e-05,
+          "auc": 1.0
+        },
+        "LR": {
+          "detection_rate": 0.9994749553712066,
+          "missed": 5,
+          "fp_per_1000_benign": 1.1971951428082777,
+          "false_positives": 7,
+          "ece": 0.0006859055065772137,
+          "brier": 0.0007157494399205708,
+          "auc": 0.9999532695014839
+        },
+        "DT": {
+          "detection_rate": 0.9998949910742413,
+          "missed": 1,
+          "fp_per_1000_benign": 0.1710278775440397,
+          "false_positives": 1,
+          "ece": 0.00013012361743657713,
+          "brier": 0.00013012361743656474,
+          "auc": 0.9998619815983485
+        },
+        "KNN": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 9.108653220559531e-05,
+          "brier": 2.8627195836044245e-05,
+          "auc": 1.0
+        },
+        "RF": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.0005390370852308786,
+          "brier": 3.919160702667535e-05,
+          "auc": 1.0
+        },
+        "XGB": {
+          "detection_rate": 1.0,
+          "missed": 0,
+          "fp_per_1000_benign": 0.1710278775440397,
+          "false_positives": 1,
+          "ece": 8.881818500101473e-05,
+          "brier": 4.0764247985308434e-05,
+          "auc": 0.9999999999999999
+        }
+      },
+      "per_family": {
+        "Ako": {
+          "n": 2000,
+          "detection_rate": 1.0,
+          "mean_probability": 0.9998050637733908,
+          "explanation_stability": {
+            "spearman": 0.9973592517880067,
+            "top_k_jaccard": 0.6666666666666666,
+            "top_k": 5
+          },
+          "top5_features": [
+            "svcscan.nservices",
+            "handles.avg_handles_per_proc",
+            "pslist.avg_threads",
+            "handles.nevent",
+            "malfind.commitCharge"
+          ]
+        },
+        "Conti": {
+          "n": 1987,
+          "detection_rate": 1.0,
+          "mean_probability": 0.9996668247492285,
+          "explanation_stability": {
+            "spearman": 0.9976526682560058,
+            "top_k_jaccard": 1.0,
+            "top_k": 5
+          },
+          "top5_features": [
+            "svcscan.nservices",
+            "handles.avg_handles_per_proc",
+            "pslist.avg_threads",
+            "malfind.uniqueInjections",
+            "handles.nevent"
+          ]
+        },
+        "Maze": {
+          "n": 1754,
+          "detection_rate": 1.0,
+          "mean_probability": 0.9997834820766855,
+          "explanation_stability": {
+            "spearman": 0.9993398129470016,
+            "top_k_jaccard": 1.0,
+            "top_k": 5
+          },
+          "top5_features": [
+            "svcscan.nservices",
+            "handles.avg_handles_per_proc",
+            "pslist.avg_threads",
+            "handles.nevent",
+            "malfind.uniqueInjections"
+          ]
+        },
+        "Pysa": {
+          "n": 1657,
+          "detection_rate": 1.0,
+          "mean_probability": 0.9996577070696764,
+          "explanation_stability": {
+            "spearman": 0.998826334128003,
+            "top_k_jaccard": 1.0,
+            "top_k": 5
+          },
+          "top5_features": [
+            "svcscan.nservices",
+            "handles.avg_handles_per_proc",
+            "pslist.avg_threads",
+            "handles.nevent",
+            "malfind.uniqueInjections"
+          ]
+        },
+        "Shade": {
+          "n": 2125,
+          "detection_rate": 1.0,
+          "mean_probability": 0.999579199000898,
+          "explanation_stability": {
+            "spearman": 0.998019438841005,
+            "top_k_jaccard": 1.0,
+            "top_k": 5
+          },
+          "top5_features": [
+            "svcscan.nservices",
+            "handles.avg_handles_per_proc",
+            "pslist.avg_threads",
+            "malfind.uniqueInjections",
+            "handles.nevent"
+          ]
+        }
+      },
+      "reference_top5_features": [
+        "svcscan.nservices",
+        "handles.avg_handles_per_proc",
+        "pslist.avg_threads",
+        "handles.nevent",
+        "malfind.uniqueInjections"
+      ]
+    },
+    {
+      "name": "Spyware",
+      "n_train": 42383,
+      "n_test_malware": 9797,
+      "n_test_benign": 5847,
+      "weights": {
+        "LR": 0.05558869899268308,
+        "DT": 0.12068906291165077,
+        "KNN": 0.08029546544456226,
+        "RF": 0.5327476277607648,
+        "XGB": 0.21067914489033915
+      },
+      "models": {
+        "AWV-ECC": {
+          "detection_rate": 0.9938756762274166,
+          "missed": 60,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.004511860447046942,
+          "brier": 0.0032978195829586315,
+          "auc": 0.9999645794055796
+        },
+        "LR": {
+          "detection_rate": 0.9941818924160457,
+          "missed": 57,
+          "fp_per_1000_benign": 1.1971951428082777,
+          "false_positives": 7,
+          "ece": 0.004332215582483721,
+          "brier": 0.00369438937530463,
+          "auc": 0.999856292590799
+        },
+        "DT": {
+          "detection_rate": 0.9941818924160457,
+          "missed": 57,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.0036435694195857842,
+          "brier": 0.003643569419585784,
+          "auc": 0.9970909462080229
+        },
+        "KNN": {
+          "detection_rate": 0.993977748290293,
+          "missed": 59,
+          "fp_per_1000_benign": 0.1710278775440397,
+          "false_positives": 1,
+          "ece": 0.0038609051393505493,
+          "brier": 0.003676809000255689,
+          "auc": 0.9972939818035905
+        },
+        "RF": {
+          "detection_rate": 0.9938756762274166,
+          "missed": 60,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.005012145231398598,
+          "brier": 0.0032593933776527743,
+          "auc": 0.9991255529841727
+        },
+        "XGB": {
+          "detection_rate": 0.9938756762274166,
+          "missed": 60,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.004039685956476845,
+          "brier": 0.0038177064282370605,
+          "auc": 0.9995177631837013
+        }
+      },
+      "per_family": {
+        "180solutions": {
+          "n": 1999,
+          "detection_rate": 1.0,
+          "mean_probability": 0.9980953903686002,
+          "explanation_stability": {
+            "spearman": 0.9998532917660005,
+            "top_k_jaccard": 1.0,
+            "top_k": 5
+          },
+          "top5_features": [
+            "svcscan.nservices",
+            "handles.avg_handles_per_proc",
+            "pslist.avg_threads",
+            "callbacks.ncallbacks",
+            "handles.nthread"
+          ]
+        },
+        "CWS": {
+          "n": 1999,
+          "detection_rate": 1.0,
+          "mean_probability": 0.998257367943773,
+          "explanation_stability": {
+            "spearman": 0.9943517329910142,
+            "top_k_jaccard": 1.0,
+            "top_k": 5
+          },
+          "top5_features": [
+            "svcscan.nservices",
+            "handles.avg_handles_per_proc",
+            "pslist.avg_threads",
+            "handles.nthread",
+            "callbacks.ncallbacks"
+          ]
+        },
+        "Gator": {
+          "n": 1990,
+          "detection_rate": 1.0,
+          "mean_probability": 0.9996593362836808,
+          "explanation_stability": {
+            "spearman": 0.9973592517880067,
+            "top_k_jaccard": 1.0,
+            "top_k": 5
+          },
+          "top5_features": [
+            "svcscan.nservices",
+            "handles.avg_handles_per_proc",
+            "pslist.avg_threads",
+            "callbacks.ncallbacks",
+            "handles.nthread"
+          ]
+        },
+        "TIBS": {
+          "n": 1406,
+          "detection_rate": 1.0,
+          "mean_probability": 0.994822623067406,
+          "explanation_stability": {
+            "spearman": 0.993251421236017,
+            "top_k_jaccard": 0.6666666666666666,
+            "top_k": 5
+          },
+          "top5_features": [
+            "svcscan.nservices",
+            "handles.avg_handles_per_proc",
+            "pslist.avg_threads",
+            "handles.nthread",
+            "malfind.uniqueInjections"
+          ]
+        },
+        "Transponder": {
+          "n": 2403,
+          "detection_rate": 0.9750312109862672,
+          "mean_probability": 0.9765287721854429,
+          "explanation_stability": {
+            "spearman": 0.9976526682560058,
+            "top_k_jaccard": 1.0,
+            "top_k": 5
+          },
+          "top5_features": [
+            "svcscan.nservices",
+            "handles.avg_handles_per_proc",
+            "pslist.avg_threads",
+            "callbacks.ncallbacks",
+            "handles.nthread"
+          ]
+        }
+      },
+      "reference_top5_features": [
+        "svcscan.nservices",
+        "handles.avg_handles_per_proc",
+        "pslist.avg_threads",
+        "callbacks.ncallbacks",
+        "handles.nthread"
+      ]
+    },
+    {
+      "name": "Trojan",
+      "n_train": 42704,
+      "n_test_malware": 9476,
+      "n_test_benign": 5847,
+      "weights": {
+        "LR": 0.035626530375934856,
+        "DT": 0.2225781071474394,
+        "KNN": 0.1058521134177709,
+        "RF": 0.27777034430328124,
+        "XGB": 0.3581729047555737
+      },
+      "models": {
+        "AWV-ECC": {
+          "detection_rate": 0.9981004643309414,
+          "missed": 18,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.0011861995296959926,
+          "brier": 0.0006039490269056787,
+          "auc": 1.0
+        },
+        "LR": {
+          "detection_rate": 0.9981004643309414,
+          "missed": 18,
+          "fp_per_1000_benign": 1.1971951428082777,
+          "false_positives": 7,
+          "ece": 0.00155143194035083,
+          "brier": 0.0013306634161406514,
+          "auc": 0.9999234742295497
+        },
+        "DT": {
+          "detection_rate": 0.9977838750527649,
+          "missed": 21,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.0013704888076747374,
+          "brier": 0.0013704888076747374,
+          "auc": 0.9988919375263825
+        },
+        "KNN": {
+          "detection_rate": 0.9986281131279021,
+          "missed": 13,
+          "fp_per_1000_benign": 0.1710278775440397,
+          "false_positives": 1,
+          "ece": 0.0007961887358872283,
+          "brier": 0.0007596423676825686,
+          "auc": 0.9995247370635892
+        },
+        "RF": {
+          "detection_rate": 0.9996834107218235,
+          "missed": 3,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.001143379233831507,
+          "brier": 0.0003357077595771063,
+          "auc": 1.0
+        },
+        "XGB": {
+          "detection_rate": 0.9982059940903335,
+          "missed": 17,
+          "fp_per_1000_benign": 0.0,
+          "false_positives": 0,
+          "ece": 0.0009665183734556916,
+          "brier": 0.0007858168805673278,
+          "auc": 0.9999996570779153
+        }
+      },
+      "per_family": {
+        "Emotet": {
+          "n": 1967,
+          "detection_rate": 1.0,
+          "mean_probability": 0.9995647422648952,
+          "explanation_stability": {
+            "spearman": 0.9964907150168154,
+            "top_k_jaccard": 1.0,
+            "top_k": 5
+          },
+          "top5_features": [
+            "svcscan.nservices",
+            "handles.avg_handles_per_proc",
+            "pslist.avg_threads",
+            "svcscan.shared_process_services",
+            "handles.nevent"
+          ]
+        },
+        "Reconyc": {
+          "n": 1568,
+          "detection_rate": 0.9885204081632653,
+          "mean_probability": 0.9908392453875015,
+          "explanation_stability": {
+            "spearman": 0.9960520543939172,
+            "top_k_jaccard": 1.0,
+            "top_k": 5
+          },
+          "top5_features": [
+            "svcscan.nservices",
+            "handles.avg_handles_per_proc",
+            "pslist.avg_threads",
+            "svcscan.shared_process_services",
+            "handles.nevent"
+          ]
+        },
+        "Refroso": {
+          "n": 1996,
+          "detection_rate": 1.0,
+          "mean_probability": 0.9999157538830141,
+          "explanation_stability": {
+            "spearman": 0.9981722474045913,
+            "top_k_jaccard": 1.0,
+            "top_k": 5
+          },
+          "top5_features": [
+            "svcscan.nservices",
+            "handles.avg_handles_per_proc",
+            "pslist.avg_threads",
+            "svcscan.shared_process_services",
+            "handles.nevent"
+          ]
+        },
+        "Scar": {
+          "n": 1999,
+          "detection_rate": 1.0,
+          "mean_probability": 0.999359830235922,
+          "explanation_stability": {
+            "spearman": 0.9975142564702443,
+            "top_k_jaccard": 1.0,
+            "top_k": 5
+          },
+          "top5_features": [
+            "svcscan.nservices",
+            "handles.avg_handles_per_proc",
+            "pslist.avg_threads",
+            "svcscan.shared_process_services",
+            "handles.nevent"
+          ]
+        },
+        "Zeus": {
+          "n": 1946,
+          "detection_rate": 1.0,
+          "mean_probability": 0.9998912877147291,
+          "explanation_stability": {
+            "spearman": 0.9986840181313058,
+            "top_k_jaccard": 1.0,
+            "top_k": 5
+          },
+          "top5_features": [
+            "svcscan.nservices",
+            "handles.avg_handles_per_proc",
+            "pslist.avg_threads",
+            "svcscan.shared_process_services",
+            "handles.nevent"
+          ]
+        }
+      },
+      "reference_top5_features": [
+        "svcscan.nservices",
+        "handles.avg_handles_per_proc",
+        "pslist.avg_threads",
+        "svcscan.shared_process_services",
+        "handles.nevent"
+      ]
+    }
+  ],
+  "environment": {
+    "python": "3.12.10",
+    "scikit-learn": "1.9.1",
+    "runtime_seconds": 893.1
+  }
+}
